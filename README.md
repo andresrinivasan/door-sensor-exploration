@@ -104,7 +104,7 @@ Decided: one full health report per hour carrying all of the above. Battery tren
 
 Radio and network questions are in [Radio options](docs/radio-options.md#open-questions), and battery questions are in [Battery options](docs/battery-options.md#open-questions).
 
-- [ ] What does "on the LAN" mean in practice? MQTT, HTTP, Home Assistant, Matter, something else? (Deferred for now.) Also where observability data lands: Home Assistant history, Prometheus and Grafana, something else?
+- [ ] What on the LAN consumes the state and health data? (Deferred. Options in [Home automation platforms](docs/home-automation-platforms.md).)
 - [ ] Is there a µA-capable power profiler on hand (e.g. Nordic PPK2, Joulescope), or do we need to get one?
 - [ ] Latency target in numbers: under 1 second, under 250 ms?
 - [ ] How quickly must an on-demand ping be answered: about a second, 10 seconds, a minute? This sets the polling interval.

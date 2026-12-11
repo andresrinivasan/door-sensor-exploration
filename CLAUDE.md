@@ -18,6 +18,7 @@ All decisions live in [docs/decisions.md](docs/decisions.md). Read it at the sta
 - [docs/decisions.md](docs/decisions.md): the decision log.
 - [docs/radio-options.md](docs/radio-options.md): radio and network choices, including the home network (eero Pro 7, Thread 1.3 border router).
 - [docs/battery-options.md](docs/battery-options.md): coin cell choices.
+- [docs/home-automation-platforms.md](docs/home-automation-platforms.md): what on the LAN could consume the data (Home Assistant and alternatives).
 - [docs/waking-a-sleeping-sensor.md](docs/waking-a-sleeping-sensor.md): on-demand pings, polling, and CSL.
 
 When a topic grows large in the README, split it into its own doc under `docs/` and link to it.

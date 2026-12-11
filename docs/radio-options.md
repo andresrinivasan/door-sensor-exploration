@@ -22,7 +22,7 @@ Which radio and network the door sensor uses to get its state and health data on
 
 ## Thread or Zigbee
 
-Not decided. Both are worth prototyping.
+**Prototyping uses Zigbee** (decided 2026-12-11). The choice for the final sensor is still open.
 
 The case for Thread:
 
@@ -37,6 +37,18 @@ The case for Zigbee:
 - **Full control, no eero dependency.** A Zigbee USB coordinator is cheap, and we own the whole network.
 - **Thread's advantages are unconfirmed.** eero doesn't document CSL, the Thread credentials have to come off the phone, and CSL on ESP32 has no examples. Any of these could fall through.
 
+## Prototype stack
+
+Decided 2026-12-11:
+
+- **Zigbee coordinator:** a USB stick or network-attached coordinator (e.g. Sonoff ZBDongle, SMLIGHT SLZB-06). Model not yet chosen.
+- **Zigbee2MQTT:** runs the Zigbee network and publishes device state and health to MQTT. Its web UI shows devices, last seen, battery, link quality, and a network map. Custom health fields need a Zigbee2MQTT external converter (a small device definition file).
+- **Mosquitto:** the MQTT broker.
+- **Hosting:** Zigbee2MQTT and Mosquitto run in Docker, most likely on macOS. Docker Desktop on macOS can't pass USB devices into containers, so a USB coordinator plugged into the Mac won't be visible to Zigbee2MQTT. A network-attached coordinator avoids this.
+- **No Home Assistant for now.** It can subscribe to the same broker later without changing the sensor.
+
+Sensor firmware on ESP32-C6 or ESP32-H2 boards uses Espressif's Zigbee SDK.
+
 ## Why mesh matters
 
 There are several sensors, house-wide, across multiple floors. With Thread and Zigbee, mains-powered devices (eero units, smart plugs, bulbs) act as mesh routers, so each battery sensor only needs to reach the nearest one and can transmit at low power. BLE has no mesh for this use, so it would need a bridge within range of every sensor.
@@ -48,7 +60,7 @@ There are several sensors, house-wide, across multiple floors. With Thread and Z
 
 ## Open questions
 
-- [ ] Thread or Zigbee? (See [Thread or Zigbee](#thread-or-zigbee).)
+- [ ] Thread or Zigbee for the final sensor? Prototyping uses Zigbee. (See [Thread or Zigbee](#thread-or-zigbee).)
 - [ ] Is eero credential sync turned on? How do we get those credentials from the phone onto our own sensor firmware (e.g. through a Matter commissioning flow, or an app such as Home Assistant's that can read the phone's Thread credentials)?
 - [ ] How many eero units are there, and where (one per floor)? These are the likely Thread routers the sensors attach to.
 - [ ] Any other mains-powered Thread or Zigbee devices (smart plugs, bulbs) that could act as mesh routers?
