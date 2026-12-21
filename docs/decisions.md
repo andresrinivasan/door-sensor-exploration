@@ -22,6 +22,9 @@ Everything we've settled, so we don't revisit it. Newest entries at the bottom o
 | 2026-12-11 | Prototype on Zigbee. Whether the final sensor uses Thread or Zigbee is still open. | User's choice. Zigbee is mature for coin-cell contact sensors, suits the hack path, and avoids depending on unconfirmed eero features (CSL, credential access). | [Radio options](radio-options.md#thread-or-zigbee) |
 | 2026-12-11 | Prototype stack: a Zigbee USB coordinator, Zigbee2MQTT, and a Mosquitto MQTT broker. No Home Assistant for now. | Standalone, exposes device health (last seen, battery, link quality) out of the box, and MQTT keeps the deferred "what consumes the data" decision open. Home Assistant can subscribe to the same broker later. | [Radio options](radio-options.md#prototype-stack) |
 | 2026-12-11 | Run Zigbee2MQTT and Mosquitto in Docker. The host is most likely macOS. | User's choice. | [Radio options](radio-options.md#prototype-stack) |
+| 2026-12-21 | First step: a Zigbee smoke test between the two TinyC6 boards, with one board pinging the other. | User's choice. A first end-to-end Zigbee test that needs no extra hardware. | [Zigbee smoke test](smoke-test.md) |
+| 2026-12-21 | Include a 2-wire reed switch in the smoke test, wired to board B (the switch board). | User's choice. Exercises the real sensing part end to end: a magnet pass shows up on board A. | [Zigbee smoke test](smoke-test.md#reed-switch) |
+| 2026-12-21 | First smoke-test run keeps the example's stock Toggle behaviour for the reed switch. Sending On on close and Off on open comes later. | User's choice. Least code for the first run. | [Zigbee smoke test](smoke-test.md#reed-switch) |
 
 ## Deferred
 

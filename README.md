@@ -136,4 +136,19 @@ Radio and network items are in [Radio options](docs/radio-options.md#to-explore)
 | ESP32-C6 chip (datasheet) | 35 µA | 7 µA | [Datasheet](https://documentation.espressif.com/esp32-c6_datasheet_en.pdf), Table 5-11 |
 | Adafruit ESP32-C6 Feather (measured with PPK2) | 353 µA | 72 µA | [Adafruit guide](https://learn.adafruit.com/adafruit-esp32-c6-feather/low-power-use) |
 
+| UM TinyC6 board (vendor claim, deep sleep only) | not stated | 20 µA rated, "as low as 10 µA" seen by testers | [Adafruit 6561](https://www.adafruit.com/product/6561#technical-details) |
+
 On a CR2032 (~180 mAh usable), 25 µA lasts about 10 months and 353 µA lasts about 3 weeks, before counting any radio activity. This doesn't rule ESP32 out for prototyping, which is the current phase: the firmware, protocol, CSL, and observability work can all be done on an ESP32-C6 or ESP32-H2 board. Sleep current matters when we pick the final hardware, and these figures are the baseline for that comparison.
+
+### Boards on hand
+
+**Two Unexpected Maker TinyC6 boards** (as of 2026-12-21). From the [Adafruit product page](https://www.adafruit.com/product/6561#technical-details):
+
+- ESP32-C6 (160 MHz RISC-V plus a 20 MHz low-power core), 8 MB flash, no PSRAM. 802.15.4 radio, so Zigbee and Thread both work.
+- USB-C goes straight to the chip's own USB Serial/JTAG, with no separate USB-to-serial chip. That helps with the [wired-update sleep-current trap](#what-these-choices-imply).
+- Onboard antenna plus a u.FL connector, which the vendor says can be switched in code.
+- JST PH LiPo connector pads, a LiPo charger, a 700 mA 3.3 V regulator, and a VBAT voltage check. The VBAT check can be used for the battery-under-load reading in the hourly report. The charger is built for LiPo, not coin cells, so on a coin cell we'd power the board through 3V3 and bypass the charger.
+- LEDs: a red power LED and an orange charge LED, which the vendor says switch off when there's no 5 V input, plus a 1010 RGB NeoPixel. The NeoPixel's data pin is GPIO 23 and its power is switched by GPIO 22, so firmware can turn it off completely. Battery sense is GPIO 4 and USB power detect (VBUS) is GPIO 10. Pins are from the [Arduino variant file](https://github.com/espressif/arduino-esp32/blob/master/variants/um_tinyc6/pins_arduino.h).
+- 17 GPIO, 36.3 × 17.8 × 4.3 mm.
+
+Light-sleep current with Zigbee running isn't published. We'll have to measure it.

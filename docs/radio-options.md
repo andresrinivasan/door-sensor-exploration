@@ -49,6 +49,10 @@ Decided 2026-12-11:
 
 Sensor firmware on ESP32-C6 or ESP32-H2 boards uses Espressif's Zigbee SDK.
 
+## Smoke test
+
+The first Zigbee test between the two TinyC6 boards is in [Zigbee smoke test](smoke-test.md).
+
 ## Why mesh matters
 
 There are several sensors, house-wide, across multiple floors. With Thread and Zigbee, mains-powered devices (eero units, smart plugs, bulbs) act as mesh routers, so each battery sensor only needs to reach the nearest one and can transmit at low power. BLE has no mesh for this use, so it would need a bridge within range of every sensor.
