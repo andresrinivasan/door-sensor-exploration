@@ -1,0 +1,47 @@
+dependencies:
+  espressif/esp-zigbee-lib:
+    component_hash: 7ed99784797eb75ebdeb0aa50e508d9befcce63fa39c8650bb443490b89b6e45
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 2.1.1
+  espressif/led_strip:
+    component_hash: 28621486f77229aaf81c71f5e15d6fbf36c2949cf11094e07090593e659e7639
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 3.0.3
+  example_common:
+    dependencies: []
+    source:
+      path: /Users/asrinivasan/repos/esp-zigbee-sdk/examples/utils/example_common
+      type: local
+    version: '*'
+  idf:
+    source:
+      type: idf
+    version: 5.5.6
+  light_driver:
+    dependencies:
+    - name: espressif/led_strip
+      version: ~3.0.0
+    source:
+      path: /Users/asrinivasan/repos/esp-zigbee-sdk/examples/utils/light_driver
+      type: local
+    version: '*'
+direct_dependencies:
+- espressif/esp-zigbee-lib
+- example_common
+- idf
+- light_driver
+manifest_hash: dc43a91b530a0910e7734a66a8c1e094032b797d5862a002305fb00736cedd3d
+target: esp32c6
+version: 2.0.0

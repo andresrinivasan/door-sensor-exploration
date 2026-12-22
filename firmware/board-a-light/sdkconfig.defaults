@@ -1,0 +1,15 @@
+#
+# Partition Table
+#
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# end of Partition Table
+
+#
+# Zigbee
+#
+CONFIG_ZB_ENABLED=y
+# end of Zigbee
+
+# TinyC6: the RGB LED's data line is GPIO 23 (the DevKit default is GPIO 8)
+CONFIG_GPIO_LED_ON_DEVKIT=23
