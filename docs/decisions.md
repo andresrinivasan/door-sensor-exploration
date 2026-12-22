@@ -25,6 +25,7 @@ Everything we've settled, so we don't revisit it. Newest entries at the bottom o
 | 2026-12-21 | First step: a Zigbee smoke test between the two TinyC6 boards, with one board pinging the other. | User's choice. A first end-to-end Zigbee test that needs no extra hardware. | [Zigbee smoke test](smoke-test.md) |
 | 2026-12-21 | Include a 2-wire reed switch in the smoke test, wired to board B (the switch board). | User's choice. Exercises the real sensing part end to end: a magnet pass shows up on board A. | [Zigbee smoke test](smoke-test.md#reed-switch) |
 | 2026-12-21 | First smoke-test run keeps the example's stock Toggle behaviour for the reed switch. Sending On on close and Off on open comes later. | User's choice. Least code for the first run. | [Zigbee smoke test](smoke-test.md#reed-switch) |
+| 2026-12-21 | Firmware toolchain: ESP-IDF v5.5.6 cloned in `~/repos`, compiler tools in `~/lib/espressif`, and ESP-IDF's Python packages in a uv-made Python 3.13 venv (PyPI only, not ESP-IDF's `install.sh`). Python 3.15 may be revisited. | Version the Zigbee SDK recommends; the user's layout for clones and tools; no Python packages outside uv. | [Zigbee smoke test](smoke-test.md#toolchain) |
 
 ## Deferred
 

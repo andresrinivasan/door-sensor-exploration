@@ -1,0 +1,5 @@
+# ESP-IDF build output and generated files
+build/
+sdkconfig
+sdkconfig.old
+managed_components/

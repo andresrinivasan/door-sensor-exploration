@@ -12,6 +12,33 @@ Proposed stages (not yet agreed):
 2. **Ping with timing.** The coordinator sends a ZCL Read Attributes request to the other board's Basic cluster on a timer and logs the round-trip time and LQI.
 3. **Sleepy end device.** Rebuild the target as a sleepy end device (based on the SDK's light-sleep example) and set its poll interval. Ping latency should rise to roughly one poll interval. This exercises the [on-demand ping](waking-a-sleeping-sensor.md) mechanism directly. Log on the coordinator side, because the ESP32-C6's USB Serial/JTAG link drops when the chip goes into light sleep.
 
+## Toolchain
+
+Decided 2026-12-21, installed and working on the user's Mac (Apple Silicon):
+
+- **ESP-IDF v5.5.6** at `~/repos/esp-idf`. This is the version `esp-zigbee-sdk` recommends. Submodules were fetched with `--depth 1`, because `esp32-wifi-lib`'s full history runs to gigabytes.
+- **esp-zigbee-sdk** at `~/repos/esp-zigbee-sdk`.
+- **Compiler tools** (RISC-V GCC, GDB, OpenOCD, ROM ELFs) in `~/lib/espressif`, installed with `tools/idf_tools.py install --targets=esp32c6`.
+- **Python:** a uv venv at `~/lib/espressif/python_env/idf5.5_py3.13_env`, using uv-managed Python 3.13. Packages come from `tools/requirements/requirements.core.txt`, constrained by Espressif's `espidf.constraints.v5.5.txt`, from PyPI only. Adding Espressif's own index (`dl.espressif.com/pypi`) breaks uv's resolution, because uv takes each package from the first index that has it, and Espressif's index only has older `esptool` versions. ESP-IDF's `install.sh` isn't used for Python, because it builds its own pip venv. Python 3.15 may be revisited later.
+- **Host tools** from Homebrew: cmake, ninja, dfu-util, ccache.
+
+Every shell that builds or flashes starts with:
+
+```bash
+export IDF_TOOLS_PATH=~/lib/espressif IDF_PYTHON_ENV_PATH=~/lib/espressif/python_env/idf5.5_py3.13_env && . ~/repos/esp-idf/export.sh
+```
+
+Boards, checked with `esptool.py chip_id`:
+
+| Board | Role | Chip | Base MAC (also its USB serial number) |
+| --- | --- | --- | --- |
+| A | `on_off_light`, coordinator | ESP32-C6 (QFN40) rev v0.2 | `90:64:9b:8f:18:c8` |
+| B | `on_off_switch`, end device, reed switch | not checked yet | |
+
+Progress:
+
+- 2026-12-21: board A flashed with [firmware/board-a-light](../firmware/board-a-light/), the stock `on_off_light` example plus the TinyC6 changes above. After a reset it boots cleanly, rejoins its own stored network (PAN ID `0xafa5`) and logs `Network(0xafa5) is open for 180 seconds`. The bootloader warns that the image header says 2 MB of flash while the chip has 8 MB. That's harmless for now, and setting `CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y` fixes it.
+
 ## Stage 1 details
 
 Checked against `esp-zigbee-sdk` on 2026-12-21.
